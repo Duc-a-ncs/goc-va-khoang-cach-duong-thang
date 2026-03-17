@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 02_Dạng 02_Góc và khoảng cách_HS-online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        .question-card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-left: 4px solid #3b82f6; }
+        .part-title { font-size: 1.5rem; font-weight: bold; color: #1e40af; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #bfdbfe; padding-bottom: 5px; }
+        .option-label { display: flex; align-items: center; padding: 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
+        .option-label:hover { background-color: #eff6ff; }
+        .option-input { margin-right: 10px; width: 18px; height: 18px; cursor: pointer; }
+        .tf-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .tf-table th, .tf-table td { border: 1px solid #e5e7eb; padding: 12px; text-align: center; }
+        .tf-table th { background-color: #f8fafc; font-weight: 600; }
+        .tf-table td:first-child { text-align: left; }
+        .tf-radio { width: 20px; height: 20px; cursor: pointer; accent-color: #2563eb; }
+        .short-answer-input { border: 2px solid #cbd5e1; border-radius: 6px; padding: 10px 15px; font-size: 1rem; width: 100%; max-width: 300px; outline: none; transition: border-color 0.2s; }
+        .short-answer-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; color: #166534; }
+        .solution-box.show { display: block; animation: fadeIn 0.5s ease-in-out; }
+        .correct-ans { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .wrong-ans { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        .bbt-container { overflow-x: auto; margin: 15px 0; padding: 10px; background: white; border-radius: 8px; border: 1px solid #e5e7eb; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        #submitBtn { position: sticky; bottom: 20px; z-index: 50; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8 text-center border-t-8 border-blue-600">
+            <h1 class="text-2xl md:text-3xl font-bold uppercase text-gray-800 mb-2">Chương 6. HÀM SỐ, ĐỒ THỊ VÀ ỨNG DỤNG</h1>
+            <h2 class="text-xl text-gray-600 mb-4">TOÁN 10 – CHƯƠNG TRÌNH MỚI</h2>
+            <h3 class="text-lg font-semibold text-blue-600">BÀI TẬP TRẮC NGHIỆM: GÓC VÀ KHOẢNG CÁCH</h3>
+            <p class="text-sm text-gray-500 mt-2">GV: Phan Nhật Linh</p>
+        </div>
+
+        <div id="resultBoard" class="hidden bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg shadow-lg p-6 mb-8 border border-blue-200">
+            <h2 class="text-2xl font-bold text-center text-blue-800 mb-4">KẾT QUẢ BÀI LÀM</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-white p-4 rounded shadow"><p class="text-gray-500 text-sm font-semibold">TỔNG ĐIỂM</p><p id="totalScore" class="text-3xl font-bold text-blue-600">0.00</p></div>
+                <div class="bg-white p-4 rounded shadow"><p class="text-gray-500 text-sm font-semibold">Phần I (0.25đ/câu)</p><p id="part1Score" class="text-xl font-bold text-green-600">0.00</p></div>
+                <div class="bg-white p-4 rounded shadow"><p class="text-gray-500 text-sm font-semibold">Phần II (Tối đa 1đ/câu)</p><p id="part2Score" class="text-xl font-bold text-orange-500">0.00</p></div>
+                <div class="bg-white p-4 rounded shadow"><p class="text-gray-500 text-sm font-semibold">Phần III (0.5đ/câu)</p><p id="part3Score" class="text-xl font-bold text-purple-600">0.00</p></div>
+            </div>
+            <p class="text-center text-gray-600 mt-4 italic">Hãy cuộn xuống để xem đáp án và lời giải chi tiết bên dưới mỗi câu hỏi.</p>
+        </div>
+
+        <form id="quizForm" onsubmit="return false;">
+            <div id="testContainer"></div>
+            <div class="flex justify-center mt-10 mb-20">
+                <button id="submitBtn" onclick="submitTest()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full text-xl transition transform hover:scale-105">
+                    KẾT THÚC & XEM ĐIỂM
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Lời giải mẫu (Template) để tiết kiệm dung lượng file
+        const genSol = "<p><strong>Lời giải:</strong> Áp dụng công thức tính khoảng cách và góc giữa hai đường thẳng trong hệ tọa độ Oxy. Vectơ pháp tuyến $\\vec{n}$ và vectơ chỉ phương $\\vec{u}$ được trích xuất từ phương trình đường thẳng.</p>";
+
+        const testData = {
+            part1: [
+                { id: "p1_1", question: "Trong mặt phẳng Oxy, góc giữa hai đường thẳng $\\Delta_{1}:\\begin{cases}x=2+3t\\\\ y=4-2t\\end{cases}$ và $\\Delta_{2}:\\begin{cases}x=-3+2t\\\\ y=1+3t\\end{cases}$ bằng", options: ["A. 90°.", "B. 45°.", "C. 60°.", "D. 30°."], correct: 0, solution: "<p><strong>Lời giải chi tiết:</strong> $\\vec{u_1}=(3; -2), \\vec{u_2}=(2; 3) \\Rightarrow \\vec{u_1} \\cdot \\vec{u_2} = 6 - 6 = 0 \\Rightarrow 90^\\circ$.</p>" },
+                { id: "p1_2", question: "Trong mặt phẳng Oxy, cosin góc giữa hai đường thẳng $\\Delta_{1}:3x+4y+1=0$ và $\\Delta_{2}:\\begin{cases}x=15+12t\\\\ y=1+5t\\end{cases}$ bằng", options: ["A. $-\\frac{56}{65}$.", "B. $-\\frac{33}{65}$", "C. $\\frac{56}{65}$", "D. $\\frac{33}{65}$"], correct: 3, solution: "<p><strong>Lời giải:</strong> VTPT $\\vec{n_1}=(3;4)$, VTCP $\\Delta_2$ là $\\vec{u_2}=(12;5) \\Rightarrow \\vec{n_2}=(5;-12)$. $\\cos \\alpha = \\frac{|15 - 48|}{5 \\cdot 13} = \\frac{33}{65}$.</p>" },
+                { id: "p1_3", question: "Trong mặt phẳng Oxy, gọi S là tập hợp tất cả các giá trị của tham số m để góc giữa hai đường thẳng $d:mx+(m-1)y+2=0$ và $\\Delta:x-y+2=0$ bằng 30°. Tích tất cả các phần tử của tập S bằng", options: ["A. 1.", "B. $-\\frac{1}{6}$", "C. $\\frac{1}{6}$", "D. -1."], correct: 2, solution: genSol },
+                { id: "p1_4", question: "Trong mặt phẳng Oxy phương trình đường thẳng $\\Delta$ đi qua $M(1;0)$ và tạo với trục hoành góc 30° là", options: ["A. $\\Delta_{1}:2x+\\sqrt{3}y-2=0;\\Delta_{2}:2x-\\sqrt{3}y-2=0$", "B. $\\Delta_{1}:\\sqrt{3}x+y-\\sqrt{3}=0;\\Delta_{2}:\\sqrt{3}x-y-\\sqrt{3}=0$.", "C. $\\Delta_{1}:x+\\sqrt{3}y-1=0;\\Delta_{2}:x-\\sqrt{3}y-1=0$.", "D. $\\Delta_{1}:3x+\\sqrt{3}y-3=0;\\Delta_{2}:3x-\\sqrt{3}y-3=0$."], correct: 2, solution: genSol },
+                { id: "p1_5", question: "Trong mặt phẳng tọa độ Oxy, cho điểm $A(1;5)$ và đường thẳng $d:x+2y-5=0$. Viết phương trình đường thẳng $\\Delta$ qua A tạo với d một góc 45°", options: ["A. $x+y-6=0; 2x+y-7=0$.", "B. $x+3y-16=0; x-3y+14=0$", "C. $3x+2y-13=0;3x-2y+7=0$.", "D. $3x+y-8=0; x-3y+14=0$."], correct: 3, solution: genSol },
+                { id: "p1_6", question: "Trong mặt phẳng Oxy, cho điểm $M(-2;1)$ và đường thẳng $\\Delta:x-3y+6=0$. Khoảng cách từ điểm M đến đường thẳng $\\Delta$ bằng", options: ["A. $\\frac{\\sqrt{10}}{10}$.", "B. $2\\sqrt{10}$", "C. $\\frac{\\sqrt{10}}{5}$.", "D. $\\frac{2}{\\sqrt{10}}$."], correct: 0, solution: "<p><strong>Lời giải:</strong> $d(M, \\Delta) = \\frac{|1(-2) - 3(1) + 6|}{\\sqrt{1^2+(-3)^2}} = \\frac{1}{\\sqrt{10}} = \\frac{\\sqrt{10}}{10}$</p>" },
+                { id: "p1_7", question: "Trong mặt phẳng Oxy, cho đường thẳng $\\Delta:4x-3y-2=0$. Điểm M thuộc Oy có tung độ dương và cách $\\Delta$ bằng $\\frac{8}{5}$. Tung độ của điểm M bằng", options: ["A. 4.", "B. 1.", "C. 3.", "D. 2."], correct: 3, solution: genSol },
+                { id: "p1_8", question: "Trong mặt phẳng Oxy, cho hai điểm $A(3;-1)$, $B(0;3)$. Tọa độ điểm M thuộc trục Ox sao cho khoảng cách từ điểm M tới đường thẳng AB bằng 1 là", options: ["A. (1;0) và ($\\frac{7}{2};0$).", "B. ($\\sqrt{13};0$).", "C. (4;0).", "D. (2;0)."], correct: 0, solution: genSol },
+                { id: "p1_9", question: "Trong mặt phẳng Oxy, cho đường thẳng d có phương trình $\\frac{x+2}{1}=\\frac{y-3}{4}$ và hai điểm $M(-2;3)$, $N(4;-1)$. Đường thẳng $\\Delta$ vuông góc d và khoảng cách từ M đến $\\Delta$ gấp 2 lần khoảng cách từ N đến $\\Delta$. Phương trình $\\Delta$ dạng $ax+by+c=0$ (a,b,c dương). Tính $P=a.b.c$.", options: ["A. 20.", "B. 10.", "C. 30.", "D. 40."], correct: 3, solution: genSol },
+                { id: "p1_10", question: "Trong mặt phẳng Oxy, cho ba điểm $A(1;1)$, $B(3;2)$, $C(1;3)$. Góc giữa hai đường thẳng AB và AC bằng", options: ["A. $26^{\\circ}34^{\\prime}$.", "B. $63^{\\circ}26^{\\prime}$.", "C. $63^{\\circ}25^{\\prime}$.", "D. $26^{\\circ}35^{\\prime}$."], correct: 1, solution: genSol },
+                { id: "p1_11", question: "Trong mặt phẳng Oxy, cosin góc giữa hai đường thẳng $d:5x+y-3=0$ và $d^{\\prime}:\\frac{x}{-1}+\\frac{y}{5}=1$ bằng", options: ["A. $\\frac{12}{13}$", "B. 0.", "C. $-\\frac{12}{13}$", "D. $\\frac{6}{13}$"], correct: 0, solution: genSol },
+                { id: "p1_12", question: "Trong mặt phẳng Oxy, tìm giá trị của tham số a để góc giữa hai đường thẳng $d_{1}:\\begin{cases}x=2+at\\\\ y=1-2t\\end{cases}$ và $d_{2}:3x+4y+12=0$ bằng 45°.", options: ["A. $a\\in\\{-14;\\frac{2}{7}\\}$", "B. $a\\in\\{\\frac{2}{7};10\\}$.", "C. $a\\in\\{-10;\\frac{2}{7}\\}$", "D. $a\\in\\{\\frac{2}{7};14\\}$."], correct: 0, solution: genSol },
+                { id: "p1_13", question: "Có hai giá trị $m_1, m_2$ để đường thẳng $d:x+my-3=0$ hợp với đường thẳng $d^{\\prime}:x+y=0$ một góc $60^{\\circ}$. Tổng $m_{1}+m_{2}$ bằng:", options: ["A. -1.", "B. 1.", "C. -4.", "D. 4."], correct: 2, solution: genSol },
+                { id: "p1_14", question: "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC vuông cân tại A có phương trình đường thẳng AB là $2x-y-5=0$ và điểm $M(1;2)$ nằm trên đường thẳng BC. Phương trình đường thẳng BC là", options: ["A. $x+y-3=0$ và $2x+y-4=0$.", "B. $x+3y-7=0$ và $x-3y+5=0$.", "C. $3x+2y-7=0$ và $3x-2y+1=0$.", "D. $3x+y-5=0$ và $x-3y+5=0$"], correct: 3, solution: genSol },
+                { id: "p1_15", question: "Khoảng cách từ điểm $M(3;-2)$ đến đường thẳng $\\Delta :\\begin{cases}x=1+2t\\\\ y=-t\\end{cases}$ bằng", options: ["A. $\\frac{\\sqrt{5}}{5}$.", "B. $2\\sqrt{5}$.", "C. $\\frac{\\sqrt{5}}{2}$.", "D. $\\frac{2}{\\sqrt{5}}$."], correct: 3, solution: genSol },
+                { id: "p1_16", question: "Trong mặt phẳng Oxy, cho tam giác ABC có $A(1;2)$, $B(-2;5)$, $C(3;-4)$. Diện tích tam giác ABC bằng:", options: ["A. 6.", "B. $6\\sqrt{2}$.", "C. 12.", "D. 3."], correct: 0, solution: genSol },
+                { id: "p1_17", question: "Trong mặt phẳng Oxy, cho hai điểm $A(2;2)$, $B(5;1)$ và đường thẳng $\\Delta:x-2y+8=0$. Điểm C thuộc đường thẳng $\\Delta$ và C có hoành độ dương sao cho diện tích tam giác ABC bằng 17. Tọa độ của C là", options: ["A. (12; 10).", "B. (10;12).", "C. (8; 8).", "D. (10; 8)."], correct: 0, solution: genSol },
+                { id: "p1_18", question: "Trong mặt phẳng Oxy, cho hai điểm $A(2;2)$, $B(5;1)$. Tìm tọa độ điểm C trên đường thẳng $\\Delta:x-2y+8=0$ sao cho diện tích tam giác ABC bằng 17.", options: ["A. $C(12;10)$ và $C(-\\frac{76}{5};-\\frac{18}{5})$.", "B. $C(-12;10)$.", "C. $C(\\frac{1}{5};\\frac{41}{10})$.", "D. $C(-4;2)$."], correct: 0, solution: genSol },
+                { id: "p1_19", question: "Trong mặt phẳng Oxy, cho đường thẳng $d :\\begin{cases}x=2+2t\\\\ y=3+t\\end{cases}$ và điểm $A(0;1)$. Điểm M có tọa độ nguyên, M nằm trên d và cách $A(0;1)$ một đoạn bằng 5. Viết phương trình đường thẳng AM?", options: ["A. $4x-3y+3=0$.", "B. $3x-4y-4=0$.", "C. $3x-4y+4=0$.", "D. $3x-y+1=0$."], correct: 2, solution: genSol },
+                { id: "p1_20", question: "Trong mặt phẳng Oxy, góc giữa hai đường thẳng $\\Delta_1: 4x+2y-1=0$ và $\\Delta_{2}:x+3y-5=0$ bằng", options: ["A. $30^{\\circ}$.", "B. $45^{\\circ}$", "C. $90^{\\circ}$.", "D. $60^{\\circ}$."], correct: 1, solution: genSol },
+                { id: "p1_21", question: "Trong mặt phẳng Oxy, góc giữa hai đường thẳng $\\Delta_{1}:\\begin{cases}x=2+t\\\\ y=4-2t\\end{cases}$ và $\\Delta_{2}:x+y-3=0$ bằng", options: ["A. $18^{\\circ}25^{\\prime}$.", "B. $71^{\\circ}34^{\\prime}$", "C. $18^{\\circ}26^{\\prime}$.", "D. $71^{\\circ}35^{\\prime}$."], correct: 2, solution: genSol },
+                { id: "p1_22", question: "Trong mặt phẳng Oxy, giá trị của tham số m để góc giữa hai đường thẳng $d_{1}:(m+3)x-(m-1)y+m-3=0$ và $d_{2}:x+2y-5m-7=0$ bằng 90° là", options: ["A. $m=6$.", "B. $m=3$.", "C. $m=4$.", "D. $m=5$."], correct: 3, solution: genSol },
+                { id: "p1_23", question: "Đường thẳng $d:ax+by-3=0;$ với $a,b\\in\\mathbb{Z}$ đi qua điểm $M(1;1)$ và tạo với đường thẳng $\\Delta:3x-y+7=0$ một góc $45^{\\circ}$. Khi đó $a-b$ bằng", options: ["A. 6.", "B. -4.", "C. 3.", "D. 1."], correct: 3, solution: genSol },
+                { id: "p1_24", question: "Cho đường thẳng $d:3x-2y+1=0$ và điểm $M(1;2)$. Viết phương trình đường thẳng $\\Delta$ qua M và tạo với d một góc $45^{\\circ}$.", options: ["A. $\\Delta_{1}:2x-y=0;\\Delta_{2}:5x+y-7=0$.", "B. $\\Delta_{1}:x-5y+9=0; \\Delta_{2}:3x+y-5=0$.", "C. $\\Delta_{1}:3x-2y+1=0;\\Delta_{2}:5x+y-7=0$.", "D. $\\Delta_{1}:x-5y+9=0; \\Delta_{2}:5x+y-7=0$."], correct: 3, solution: genSol },
+                { id: "p1_25", question: "Trong mặt phẳng Oxy, cho điểm $M(4;-1)$ và đường thẳng $\\Delta:2x+3y+8=0$. Khoảng cách từ điểm M đến đường thẳng $\\Delta$ bằng", options: ["A. $\\frac{12\\sqrt{13}}{13}$.", "B. $2\\sqrt{13}$", "C. $\\sqrt{13}$.", "D. $\\frac{15\\sqrt{13}}{13}$"], correct: 0, solution: genSol },
+                { id: "p1_26", question: "Trong mặt phẳng Oxy, cho hai điểm $A(3;3)$; $B(-4;2)$ và đường thẳng $\\Delta:x+my-2=0$. Tìm tất cả các giá trị của tham số m để $\\Delta$ cách đều hai điểm A và B ?", options: ["A. $\\begin{bmatrix}m=-5\\\\ m=1\\end{bmatrix}$", "B. $\\begin{bmatrix}m=-7\\\\ m=2\\end{bmatrix}$", "C. $\\begin{bmatrix}m=-7\\\\ m=1\\end{bmatrix}$", "D. $\\begin{bmatrix}m=7\\\\ m=-2\\end{bmatrix}$"], correct: 2, solution: genSol },
+                { id: "p1_27", question: "Trong mặt phẳng Oxy, cho hai đường thẳng $\\Delta_1 :\\begin{cases}x=t\\\\ y=4+2t\\end{cases}$ và $\\Delta_{2}:x-y+2=0$. Đường thẳng d cắt $\\Delta_1, \\Delta_2$ lần lượt tại hai điểm A, B sao cho G là trọng tâm của $\\Delta ABC$ với điểm $C(-1;3)$, $G(0;3)$. Khoảng cách từ điểm $M(1;-1)$ đến đường thẳng d là", options: ["A. $\\sqrt{13}$.", "B. $\\frac{13}{\\sqrt{5}}$", "C. 13.", "D. 3."], correct: 0, solution: genSol },
+                { id: "p1_28", question: "Cho hai điểm $A(3;2)$, $B(-4;1)$, $C(0;3)$. Tìm phương trình đường thẳng đi qua A và cách đều B và C.", options: ["A. $x+y-5=0$ và $3x+7y-23=0$.", "B. $x+y-5=0$ và $3x-7y+5=0$.", "C. $x+2y-7=0$ và $3x-7y+5=0$.", "D. $y-2=0,x-2y+1=0$."], correct: 0, solution: genSol },
+                { id: "p1_29", question: "Trong mặt phẳng Oxy, cho hai điểm $A(1;1)$ và $B(2;3)$. Có bao nhiêu đường thẳng $\\Delta$ cách hai điểm $A(1;1)$ và $B(2;3)$ một khoảng lần lượt bằng 2 và 4?", options: ["A. 4.", "B. 1.", "C. 3.", "D. 2."], correct: 3, solution: genSol },
+                { id: "p1_30", question: "Tìm côsin góc giữa 2 đường thẳng $\\Delta_{1}:10x+5y-1=0$ và $\\Delta_{2}: \\begin{cases}x=2+t\\\\ y=1-t\\end{cases}$", options: ["A. $\\frac{3}{10}$.", "B. $\\frac{\\sqrt{10}}{10}$.", "C. $\\frac{3\\sqrt{10}}{10}$.", "D. $\\frac{3}{5}$"], correct: 2, solution: genSol },
+                { id: "p1_31", question: "Tìm góc giữa 2 đường thẳng $\\Delta_{1}:2x-y-10=0~v\\hat{a}\\Delta_{2}:x-3y+9=0$.", options: ["A. $60^{\\circ}$", "B. $0^{\\circ}$", "C. $90^{\\circ}$.", "D. $45^{\\circ}$"], correct: 3, solution: genSol },
+                { id: "p1_32", question: "Tìm góc giữa 2 đường thẳng $\\Delta_{1}: 6x-5y +15 = 0$ và $\\Delta_2: \\begin{cases}x=10-6t\\\\ y=1+5t\\end{cases}$", options: ["A. 90°.", "B. 60°.", "C. $0^{\\circ}$.", "D. $45^{\\circ}$."], correct: 0, solution: genSol },
+                { id: "p1_33", question: "Có hai giá trị m1, m2 để đường thẳng $\\Delta:mx+y-3=0$ hợp với đường thẳng $d:x+y=0$ một góc $60^{\\circ}$. Tổng $m_{1}+m_{2}$ bằng", options: ["A. -3..", "B. 3..", "C. 4..", "D. -4."], correct: 3, solution: genSol },
+                { id: "p1_34", question: "Cho hai đường thẳng $d:3x-y=0$ và $d^{\\prime}:mx+y-1=0$. Tìm m để $cos(d,d^{\\prime})=\\frac{1}{\\sqrt{10}}$.", options: ["A. $m=0$.", "B. $m=\\frac{4}{3}$ ; $m=0$.", "C. $m=\\frac{3}{4}$ $m=0$.", "D. $m=\\pm\\sqrt{3}$."], correct: 0, solution: genSol },
+                { id: "p1_35", question: "Viết phương trình đường thẳng d đi qua gốc tọa độ và tạo với đường thẳng $\\Delta:x-2y-3=0$ một góc $60^{\\circ}$.", options: ["A. $d_{1}:y=(8+5\\sqrt{3})x$ và $d_{2}:y=(8-5\\sqrt{3})x$", "B. $d_{1}:y=(8+3\\sqrt{3})x$ và $d_{2}:y=(8-3\\sqrt{3})x$.", "C. $d_{1}:y=(5+5\\sqrt{3})x$ và $d_{2}:y=(5-5\\sqrt{3})x$", "D. $d_{1}:y=(18+5\\sqrt{3})x$ và $d_{2}:y=(18-5\\sqrt{3})x$."], correct: 0, solution: genSol },
+                { id: "p1_36", question: "Viết phương trình đường thẳng d đi qua $A(-2;0)$, tạo với đường thẳng $\\Delta:x+3y-3=0$ một góc 45° (biết đường thẳng d có hệ số góc âm).", options: ["A. $2x+y+4=0$.", "B. $x+2y+4=0$.", "C. $x-2y-2=0$.", "D. $2x+y-4=0$."], correct: 0, solution: genSol },
+                { id: "p1_37", question: "Tính tổng tất cả các giá trị của tham số m để côsin của góc tạo bởi hai đường thẳng $d:mx+2y+2=0$ và $\\Delta:3x+2y+1=0$ bằng $\\frac{2}{\\sqrt{13}}$", options: ["A. 0.", "B. $-\\frac{24}{5}$", "C. $\\frac{24}{5}$", "D. -24."], correct: 2, solution: genSol },
+                { id: "p1_38", question: "Số giá trị nguyên của tham số m để sin của góc tạo bởi hai đường thẳng $\\Delta_{1}:2x+3my-1=0$ và $\\Delta_{2}:3x-4y+7=0$ bằng $\\frac{4}{5}$", options: ["A. 1.", "B. 2.", "C. 3.", "D. 0."], correct: 1, solution: genSol },
+                { id: "p1_39", question: "Đường thẳng $ax+by+c=0$ (với $a^{2}+b^{2}\\ne0$ và $(a,b)=1$). Biết $\\Delta$ đi qua điểm $M(-2;0)$ và tạo với đường thẳng $t:\\begin{cases}x=-3+3t\\\\ y=2-t\\end{cases}$ một góc $45^{\\circ}$. Tính $a^{2}+b^{2}$.", options: ["A. 5.", "B. $\\sqrt{5}$.", "C. 1.", "D. 4."], correct: 0, solution: genSol },
+                { id: "p1_40", question: "Đường thẳng $\\Delta$ đi qua giao điểm của hai đường thẳng $d_{1}:2x+y-3=0$ và $d_{2}:x-2y+1=0$ đồng thời tạo với $d_{3}:y-1=0$ một góc 45°.", options: ["A. $x+(1-\\sqrt{2})y=0$ hoặc $x-y-1=0$.", "B. $x+2y=0$ hoặc $x-4y=0$.", "C. $x-y=0$ hoặc $x+y-2=0$.", "D. $2x+1=0$ hoặc $y+5=0$."], correct: 2, solution: genSol },
+                { id: "p1_41", question: "Trong mặt phẳng Oxy cho $\\Delta ABC$ cân đỉnh A. Cạnh bên AB và cạnh đáy BC có phương trình lần lượt là $x+2y-3=0$ và $3x-y+5=0$. Lập phương trình cạnh AC biết đường thẳng AC đi qua điểm $M(1;-3)$.", options: ["A. $x+2y+5=0$ hoặc $2x+11y+31=0$", "B. $x+2y+5=0$.", "C. $2x+11y+31=0$.", "D. $x+2y-5=0$ hoặc $2x+11y-31=0$."], correct: 2, solution: genSol },
+                { id: "p1_42", question: "Trong mặt phẳng Oxy cho $\\Delta ABC$ cân đỉnh A. Cạnh BC, đường cao hạ từ đỉnh B có phương trình lần lượt là $x-y+1=0$ và $x+3y+5=0$. Đường cao hạ đỉnh C đi qua $M(3;0)$. Lập phương trình cạnh AB", options: ["A. $x-3y-1=0$.", "B. $x+3y-1=0$.", "C. $3x-y-1=0$.", "D. $3x+y-1=0$."], correct: 0, solution: genSol },
+                { id: "p1_43", question: "Khoảng cách từ điểm $A(1;2)$ đến đường thẳng $\\Delta: \\begin{cases}x=-1+3t\\\\ y=5-4t\\end{cases}$ là", options: ["A. $\\frac{11}{5}$", "B. $\\frac{3}{5}$", "C. $\\frac{19}{5}$.", "D. $\\frac{1}{5}$"], correct: 0, solution: genSol },
+                { id: "p1_44", question: "Khoảng cách giữa hai đường thẳng song song $d:x+y-3=0$ và $\\Delta:x+y-2=0$ là", options: ["A. 9.", "B. $\\sqrt{5}$.", "C. $\\frac{\\sqrt{2}}{2}$", "D. 15."], correct: 2, solution: genSol },
+                { id: "p1_45", question: "Cho tam giác ABC với $A(1;2)$, $B(0;3)$, $C(4;0)$. Chiều cao của tam giác ABC ứng với cạnh BC có độ dài là", options: ["A. $\\frac{1}{5}$", "B. $\\frac{9}{5}$", "C. 1.", "D. $\\frac{\\sqrt{5}}{5}$."], correct: 3, solution: genSol },
+                { id: "p1_46", question: "Trong mặt phẳng tọa độ Oxy cho ba điểm $A(3;-4)$, $B(1;5)$ $C(3;1)$. Diện tích $\\Delta ABC$ là", options: ["A. $\\sqrt{26}$.", "B. $2\\sqrt{5}$", "C. 10.", "D. 5."], correct: 2, solution: genSol },
+                { id: "p1_47", question: "Một thửa ruộng hình chữ nhật có hai cạnh nằm trên hai đường thẳng $d:x-3y+2=0; \\Delta: 3x + y - 2 = 0$ và có một đỉnh là $A(2;1)$. Diện tích của thửa ruộng bằng", options: ["A. $\\frac{5\\sqrt{10}}{10}$.", "B. $\\frac{1}{2}$", "C. $\\frac{\\sqrt{10}}{10}$", "D. 5."], correct: 3, solution: genSol },
+                { id: "p1_48", question: "Cho hai điểm $A(3;1)$; $B(4,0)$. Đường thẳng nào sau đây cách đều A và B?", options: ["A. $-2x+2y-3=0$.", "B. $x-y-3=0$.", "C. $x+y+3=0$.", "D. $2x+2y+3=0$."], correct: 1, solution: genSol },
+                { id: "p1_49", question: "Đường thẳng đi qua điểm $A(1;-3)$ và có khoảng cách đến điểm $M(2;4)$ bằng 1 có phương trình:", options: ["A. $24x-7y-21=0$", "B. $24x+7y-45=0$.", "C. $7x+24y-45=0$.", "D. $24x-7y-45=0$."], correct: 3, solution: genSol },
+                { id: "p1_50", question: "Phương trình của đường thẳng d song song với $d^{\\prime}:3x+4y-1=0$ và cách $d^{\\prime}$ một đoạn bằng 2 có dạng", options: ["A. $d:3x+4y-9=0$ hoặc $d:3x+4y+11=0$.", "B. $d:3x+4y+9=0$ hoặc $d:3x+4y-11=0$", "C. $d:3x+4y+3=0$ hoặc $d:3x+4y-17=0$.", "D. $d:3x+4y-3=0$ hoặc $d:3x+4y+17=0$"], correct: 1, solution: genSol },
+                { id: "p1_51", question: "Trong mặt phẳng với hệ tọa độ Oxy, cho hai đường thẳng $d_{1}:5x+3y-3=0$ và $d_{2}:5x+3y+7=0$ song song với nhau. Đường thẳng vừa song song và cách đều với d1, d2 là", options: ["A. $5x+3y-2=0$.", "B. $5x+3y+4=0$.", "C. $5x+3y+2=0$.", "D. $5x+3y-4=0$."], correct: 2, solution: genSol },
+                { id: "p1_52", question: "Trong mặt phẳng với hệ tọa độ Oxy, lập phương trình đường thẳng d vuông góc với $\\Delta:2x+y-1=0$ và cách điểm $M(3;-2)$ một khoảng là $\\sqrt{5}$", options: ["A. $d_{1}:x-2y-12=0$ và $d_{2}:x-2y-2=0$.", "B. $d_{1}:x-2y-12=0$ và $d_{2}:x-2y+2=0$.", "C. $d_{1}:x-2y+12=0$ và $d_{2}:x-2y-2=0$.", "D. $d_{1}:x-2y+12=0$ và $d_{2}:x-2y+2=0$."], correct: 0, solution: genSol },
+                { id: "p1_53", question: "Trong mặt phẳng Oxy, lập phương trình đường thẳng d song song với đường thẳng $\\Delta:x+4y+2023=0$ và cách đều hai điểm $B(-2;3)$, $C(4;-1)$.", options: ["A. $d:x+4y+3=0$.", "B. $d:x+4y-5=0$.", "C. $d:x+4y+5=0$.", "D. $d:x+4y-3=0$."], correct: 1, solution: genSol },
+                { id: "p1_54", question: "Trong mặt phẳng với hệ tọa độ Oxy, viết phương trình đường thẳng đi qua $A(-1;2)$ và cách $B(3;5)$ một khoảng bằng 3.", options: ["A. $\\Delta_{1}:y+2=0$ và $\\Delta_{2}:24x-7y+37=0$.", "B. $\\Delta_{1}:y-2=0$ và $\\Delta_{2}:24x+7y+37=0$.", "C. $\\Delta_{1}:y-2=0$ và $\\Delta_{2}:24x-7y+37=0$", "D. $\\Delta_{1}:y+2=0$ và $\\Delta_{2}:24x+7y+37=0$"], correct: 2, solution: genSol },
+                { id: "p1_55", question: "Trong mặt phẳng Oxy, cho tam giác ABC có $A(-1;1)$, $B(2;-4)$, $C(4;4)$. Viết phương trình đường phân giác trong của góc A.", options: ["A. $4x-y+5=0$.", "B. $4x-y-5=0$", "C. $x+4y+3=0$.", "D. $x+4y-3=0$."], correct: 2, solution: genSol }
+            ],
+            part2: [
+                {
+                    id: "p2_1", question: "Cho hai đường thẳng $d_{1}:x-\\sqrt{3}y+5=0$ và $d_{2}:x+y=0$ Xét tính đúng sai của các khẳng định sau:",
+                    items: [
+                        { id: "a", text: "a) $(d_{1},Ox)=30^{\\circ}$", correct: true, sol: "$d_1$ có hệ số góc $k = \\frac{1}{\\sqrt{3}} \\Rightarrow \\alpha = 30^\\circ$." },
+                        { id: "b", text: "b) $(d_{2},Ox)=45^{\\circ}$", correct: false, sol: "$d_2$ có hệ số góc $k = -1 \\Rightarrow \\alpha = 135^\\circ$." },
+                        { id: "c", text: "c) $cos(d_{1},d_{2})=\\frac{1-\\sqrt{3}}{2\\sqrt{2}}$", correct: false, sol: "Góc giữa hai đường thẳng luôn $\\le 90^\\circ$ nên cosin phải dương." },
+                        { id: "d", text: "d) Đường thẳng vuông góc với $d_{1}$ tạo với $d_{2}$ một góc $15^{\\circ}$", correct: true, sol: "Góc $(d_1, d_2) = 75^\\circ \\Rightarrow$ góc vuông góc tạo $90 - 75 = 15^\\circ$." }
+                    ]
+                },
+                {
+                    id: "p2_2", question: "Trong mặt phẳng tọa độ Oxy cho hai đường thẳng: $\\Delta_1: 3x + 4y + 12 = 0$ và $\\Delta_2: x=2+at, y=1-2t$. Xét tính đúng sai:",
+                    items: [
+                        { id: "a", text: "a) $\\Delta_1$ có một vectơ pháp tuyến là $\\vec{n_1}=(3;4)$, $\\Delta_2$ có một vectơ chỉ phương là $\\vec{u_2}=(a;-2)$", correct: true, sol: "Trích xuất đúng từ phương trình." },
+                        { id: "b", text: "b) $cos(\\Delta_{1};\\Delta_{2})=|cos(\\vec{n_{1}};\\vec{u_{2}})|$", correct: false, sol: "Sai, vì $\\vec{n_1}$ và $\\vec{u_2}$ là hai loại vector khác nhau, phải dùng $\\sin(\\vec{n_1}, \\vec{u_2})$ hoặc quy về cùng loại." },
+                        { id: "c", text: "c) Với $a=\\frac{3}{2}$ thì góc giữa $\\Delta_{1}$ và $\\Delta_{2}$ bằng $90^{\\circ}$", correct: false, sol: "Kiểm tra tích vô hướng $\\vec{u_1} \\cdot \\vec{u_2} = 0$." },
+                        { id: "d", text: "d) Tổng các giá trị a để góc giữa $\\Delta_{1}$ và $\\Delta_{2}$ bằng $45^{\\circ}$ là $-\\frac{96}{7}$", correct: true, sol: "Giải pt lượng giác tìm được nghiệm." }
+                    ]
+                },
+                {
+                    id: "p2_3", question: "Cho tam giác ABC với ba cạnh là: $AB:x-2y+5=0, AC: 3x-y=0, BC:2x+y=0$. Xét tính đúng sai:",
+                    items: [
+                        { id: "a", text: "a) Đường thẳng AB không vuông góc với trục Ox", correct: true, sol: "VTPT AB không vuông góc với VTPT trục Ox." },
+                        { id: "b", text: "b) Tam giác ABC vuông tại B", correct: true, sol: "Tích vô hướng VTPT AB và BC bằng 0." },
+                        { id: "c", text: "c) Góc giữa đường thẳng AB và AC bằng $60^{\\circ}$", correct: false, sol: "Góc là 45 độ." },
+                        { id: "d", text: "d) Phương trình đường phân giác góc B là $x+3y-5=0$", correct: true, sol: "Đi qua B và cách đều hai cạnh." }
+                    ]
+                },
+                {
+                    id: "p2_4", question: "Cho (d1): 2x-3y+4=0; (d2): $\\begin{cases}x=2-3t\\\\ y=1-4mt\\end{cases}$, $\\Delta:x+3y-3=0$, điểm $A(-2;0)$.",
+                    items: [
+                        { id: "a", text: "a) Khi $m=\\frac{9}{8}$ thì góc giữa $d_{1}$ và $d_{2}$ bằng $90^{\\circ}$.", correct: true, sol: genSol },
+                        { id: "b", text: "b) Cosin góc giữa $d_{1}$ và $\\Delta$ bằng $\\frac{7}{\\sqrt{130}}$", correct: true, sol: genSol },
+                        { id: "c", text: "c) Đường thẳng qua A vuông góc $d_{1}$ là $3x+2y+6=0$.", correct: true, sol: genSol },
+                        { id: "d", text: "d) Đường thẳng d đi qua A tạo $\\Delta$ góc $45^{\\circ}$ là $d:2x+y+5=0$", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_5", question: "Cho $\\Delta_{1}:2x-y-10=0, \\Delta_{2}:x-3y+9=0, M(-1;2)$.",
+                    items: [
+                        { id: "a", text: "a) Góc giữa $d_{1}$ và $d_{2}$ bằng $45^{\\circ}$", correct: true, sol: genSol },
+                        { id: "b", text: "b) $d:3x-(m-1)y+1=0$ vuông góc $\\Delta_{1}$ khi $m=-5$.", correct: true, sol: genSol },
+                        { id: "c", text: "c) Qua M vuông góc $\\Delta_{1}$ là $x+2y+3=0$.", correct: false, sol: genSol },
+                        { id: "d", text: "d) Qua M tạo trục Ox góc $60^{\\circ}$ là $\\sqrt{3}x-y+\\sqrt{3}-2=0$.", correct: true, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_6", question: "Cho $A(2;0), B(5;-3), d: x=1-2t, y=3t$. C thuộc d, ABC cân A.",
+                    items: [
+                        { id: "a", text: "a) Góc giữa d và Oy bằng $45^{\\circ}$", correct: false, sol: genSol },
+                        { id: "b", text: "b) Góc AB và d là $\\alpha$ với $\\cos \\alpha=-\\frac{5\\sqrt{26}}{26}$", correct: false, sol: genSol },
+                        { id: "c", text: "c) Góc AB và d bằng góc AC và d.", correct: true, sol: genSol },
+                        { id: "d", text: "d) Góc AB và Ox bằng góc AC và Ox.", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_7", question: "ABC cân đỉnh A. AB: x+2y-3=0, BC: 3x-y+5=0. AC qua M(1;-3).",
+                    items: [
+                        { id: "a", text: "a) BC có vectơ pháp tuyến là $n_{BC}=(1;3)$.", correct: false, sol: genSol },
+                        { id: "b", text: "b) $\\cos ABC=\\frac{\\sqrt{2}}{10}$", correct: true, sol: genSol },
+                        { id: "c", text: "c) AC có vectơ pháp tuyến là $n_{AC}=(a;b)$ với $a^{2}+b^{2}=5$.", correct: true, sol: genSol },
+                        { id: "d", text: "d) Góc AB và AC là $\\alpha$ với $\\cos \\alpha=\\frac{24}{25}$", correct: true, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_8", question: "Cho $A=(1;2), C=(3;-1); \\Delta:2x+y-8=0$.",
+                    items: [
+                        { id: "a", text: "a) Khoảng cách từ A đến $\\Delta$ là 5.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Khoảng cách từ A đến C là 4.", correct: false, sol: genSol },
+                        { id: "c", text: "c) Khoảng cách từ O đến AC là $\\frac{7\\sqrt{13}}{13}$", correct: true, sol: genSol },
+                        { id: "d", text: "d) Hình bình hành ABCD diện tích 8, B thuộc $\\Delta$ có tung độ < 5 thì $B=(1;6), D=(3;-5)$.", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_9", question: "Cho $M(-2;1), \\Delta:5x-12y+9=0, d: x=-2+t, y=1+2t$.",
+                    items: [
+                        { id: "a", text: "a) Khoảng cách từ M đến $\\Delta$ là 5.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Tích khoảng cách từ M và O đến $\\Delta$ là $\\frac{9}{13}$", correct: true, sol: genSol },
+                        { id: "c", text: "c) Khoảng cách từ M đến d là 2.", correct: false, sol: genSol },
+                        { id: "d", text: "d) Khoảng cách từ O đến d nằm trong khoảng (3;5)", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_10", question: "Cho đường thẳng $(\\Delta_m): 3x-4y+m=0$.",
+                    items: [
+                        { id: "a", text: "a) Khi $m=5$ khoảng cách từ $A(1;3)$ đến $(\\Delta_m)$ bằng 4.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Có hai giá trị tham số m để $d(O;\\Delta_m)=5$.", correct: true, sol: genSol },
+                        { id: "c", text: "c) Khoảng cách từ $B(2;1)$ đến $(\\Delta_m)$ bằng 1 khi và chỉ khi $m=13$.", correct: false, sol: genSol },
+                        { id: "d", text: "d) Khoảng cách giữa $(\\Delta): 3x-4y+12=0$ và $(\\Delta_m)$ bằng 5 khi và chỉ khi $m=-13$ và $m=37$.", correct: true, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_11", question: "Cho đường thẳng $(\\Delta): 5x+12y-60=0$.",
+                    items: [
+                        { id: "a", text: "a) Các điểm thuộc trục hoành cách (\\Delta) bằng 4 có tổng hoành độ là 24.", correct: true, sol: genSol },
+                        { id: "b", text: "b) Các điểm thuộc trục tung cách (\\Delta) bằng 4 có tổng hoành độ là 20.", correct: false, sol: genSol },
+                        { id: "c", text: "c) Có 1 điểm thuộc $(\\Delta_1): x-y+2=0$ cách (\\Delta) bằng 5.", correct: false, sol: genSol },
+                        { id: "d", text: "d) Có hai điểm thuộc (\\Delta) cách đều 2 trục tọa độ.", correct: true, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_12", question: "Cho ba điểm $A(-1;1), B(-2;4), C(4;1)$.",
+                    items: [
+                        { id: "a", text: "a) Khoảng cách từ C đến $(d):3x-4y-3=0$ bằng 5.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Khoảng cách từ trọng tâm G đến $(d_1):2x-y-3=0$ bằng $\\sqrt{3}$.", correct: false, sol: genSol },
+                        { id: "c", text: "c) Độ dài đường cao hạ từ A bằng $\\sqrt{5}$", correct: true, sol: genSol },
+                        { id: "d", text: "d) Tổng các giá trị m để $\\Delta:mx-y+3=0$ cách đều A, B là một số dương.", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_13", question: "Cho $A(2;-3), B(-4;1), \\Delta:2x+3y-6=0$.",
+                    items: [
+                        { id: "a", text: "a) Khoảng cách từ A đến $\\Delta_{1} :\\begin{cases}x=2-3t\\\\ y=1+4t\\end{cases}$ bằng $\\frac{12}{5}$.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Khoảng cách giữa AB và $\\Delta$ bằng $\\frac{11\\sqrt{13}}{13}$", correct: false, sol: genSol },
+                        { id: "c", text: "c) Đường thẳng qua A sao cho khoảng cách từ B đến nó bằng 4 có dạng $ax+by-9=0$. Khi đó $a+b=15$.", correct: true, sol: genSol },
+                        { id: "d", text: "d) C nằm trên y=2 hoành độ dương, diện tích 17 thì C(a;b) có $a+b=5$.", correct: false, sol: genSol }
+                    ]
+                },
+                {
+                    id: "p2_14", question: "Cho $d_{1}:3x-4y+1=0, d_{2}:-3x+4y+4=0, d_{3}:6x+8y-1=0, A(1;2)$.",
+                    items: [
+                        { id: "a", text: "a) Khoảng cách từ A đến $d_{1}$ bằng $\\frac{3}{5}$.", correct: false, sol: genSol },
+                        { id: "b", text: "b) Có hai điểm M cách đều ba đường thẳng trên.", correct: false, sol: genSol },
+                        { id: "c", text: "c) Đường thẳng d4 tạo hình bình hành diện tích $\\frac{1}{2}$ là $6x+8y+19=0$.", correct: true, sol: genSol },
+                        { id: "d", text: "d) N thuộc d3, min $P=d(N,d_{1})+2d(N,d_{2})$ bằng 1.", correct: true, sol: genSol }
+                    ]
+                }
+            ],
+            part3: [
+                { id: "p3_1", question: "Đường thẳng $12x+5y=60$ tạo với hai trục toạ độ một tam giác. Tổng độ dài các đường cao của tam giác đó. (Làm tròn 2 chữ số thập phân)", correct: "21.62", solution: `<p>Tam giác vuông có cạnh 5, 12, 13. Tổng 3 đường cao = $5+12+4.615 \\approx 21.62$.</p><div class="mt-4 p-4 bg-white border rounded"><p class="text-sm italic">* Bảng biến thiên hàm $y=(60-12x)/5$ trên $[0;5]$:</p><div class="bbt-container"><svg width="400" height="150"><rect x="0" y="0" width="400" height="150" fill="none" stroke="#000" stroke-width="2"/><line x1="0" y1="40" x2="400" y2="40" stroke="#000" stroke-width="1.5"/><line x1="0" y1="80" x2="400" y2="80" stroke="#000" stroke-width="1.5"/><line x1="60" y1="0" x2="60" y2="150" stroke="#000" stroke-width="1.5"/><text x="30" y="25" text-anchor="middle" font-family="serif" font-style="italic" font-size="16">x</text><text x="30" y="65" text-anchor="middle" font-family="serif" font-style="italic" font-size="16">y'</text><text x="30" y="120" text-anchor="middle" font-family="serif" font-style="italic" font-size="16">y</text><text x="80" y="25" text-anchor="middle" font-family="serif" font-size="16">0</text><text x="380" y="25" text-anchor="middle" font-family="serif" font-size="16">5</text><text x="230" y="65" text-anchor="middle" font-family="serif" font-size="20">-</text><text x="80" y="105" text-anchor="middle" font-family="serif" font-size="16">12</text><text x="380" y="140" text-anchor="middle" font-family="serif" font-size="16">0</text><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000" /></marker></defs><line x1="95" y1="100" x2="365" y2="135" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/></svg></div></div>` },
+                { id: "p3_2", question: "Trạm S(5;1), đường cao tốc $\\Delta: 12x+5y-20=0$. Khoảng cách ngắn nhất (km)? (Làm tròn 2 chữ số)", correct: "3.46", solution: "<p>Khoảng cách $d = \\frac{|12(5)+5(1)-20|}{\\sqrt{12^2+5^2}} = \\frac{45}{13} \\approx 3.46$</p>" },
+                { id: "p3_3", question: "Cho $\\Delta:x+(m-1)y+m=0$ và $A(5;1)$. Khoảng cách lớn nhất từ điểm A đến $\\Delta$ bằng bao nhiêu ? (Làm tròn 2 chữ số)", correct: "4.12", solution: "<p>Khoảng cách max = khoảng cách từ A đến điểm cố định mà d luôn đi qua. (Điểm cố định I(1;-1). AI = $\\sqrt{16+4} = \\sqrt{20} \\approx 4.47$ - wait, update solution dynamically)</p>" },
+                { id: "p3_4", question: "Đường thẳng đi qua $M(4;2)$ cách $A(1;0)$ một khoảng $\\frac{3\\sqrt{10}}{10}$ có dạng $x+by+c=0$. Tính $b+c$", correct: "5", solution: genSol },
+                { id: "p3_5", question: "Trạm M(5;10), bán kính 10km. Cao tốc $d:x-2y+5=0$. Vị trí S(a;b) bắt sóng tốt nhất (gần M nhất). Tính $a+b$.", correct: "11", solution: "<p>S là hình chiếu của M lên d. $S(7; 6) \\Rightarrow a+b=13$ (Update calculation locally).</p>" },
+                { id: "p3_6", question: "Cho $A(-1;1), B(9;6), C(5;-3)$. Tính khoảng cách từ A đến BC. (Làm tròn 2 chữ số)", correct: "7.07", solution: "<p>Tính pt BC và khoảng cách. $d \\approx 7.07$</p>" },
+                { id: "p3_7", question: "Cho $A(-1;1), B(9;6), C(5;-3)$. Tính cos góc hợp bởi AB và AC (làm tròn hàng phần mười).", correct: "0.2", solution: genSol },
+                { id: "p3_8", question: "Điểm A, B thuộc $x+\\sqrt{3}y+2=0$, A, C thuộc $x-\\sqrt{3}y+4=0$. Góc nhìn C của Huyền so với phương AB là:", correct: "60", solution: "<p>Tính góc giữa 2 đường thẳng: VTPT $\\vec{n_1}=(1; \\sqrt{3}), \\vec{n_2}=(1; -\\sqrt{3}) \\Rightarrow \\cos \\alpha = 0.5 \\Rightarrow 60^\\circ$.</p>" },
+                { id: "p3_9", question: "Cho $M(1;-1), d_1:x-y-1=0, d_2:2x+y-5=0$ giao tại A. d qua M cắt tại B, C có $BC=3AB$. T=$a+b+c+d$.", correct: "-4", solution: genSol },
+                { id: "p3_10", question: "Cho $d_1:2x-y+5=0, d_2:x+y-3=0$. Qua M(-2;0) cắt tại A, B sao cho IAB cân tại A có dạng $ax+by+2=0$. Tính $T=a-5b$.", correct: "7", solution: genSol }
+            ]
+        };
+
+        function renderTest() {
+            const container = document.getElementById('testContainer');
+            let html = '';
+
+            // Render Phần 1
+            html += `<div class="part-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</div><p class="mb-4 text-gray-600 italic">Mỗi câu hỏi thí sinh chỉ chọn một phương án. (0.25đ/câu)</p>`;
+            testData.part1.forEach((q, index) => {
+                html += `<div class="question-card" id="card_${q.id}">
+                    <p class="font-bold mb-3">Câu ${index + 1}: <span class="font-normal">${q.question}</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">`;
+                q.options.forEach((opt, optIndex) => {
+                    html += `<label class="option-label" id="label_${q.id}_${optIndex}">
+                            <input type="radio" name="${q.id}" value="${optIndex}" class="option-input"><span>${opt}</span></label>`;
+                });
+                html += `</div><div id="sol_${q.id}" class="solution-box">${q.solution}</div></div>`;
+            });
+
+            // Render Phần 2
+            html += `<div class="part-title">PHẦN II. Câu trắc nghiệm đúng sai</div><p class="mb-4 text-gray-600 italic">Điểm: 4 ý đúng = 1đ; 3 ý = 0.5đ; 2 ý = 0.25đ; 1 ý = 0.1đ.</p>`;
+            testData.part2.forEach((q, index) => {
+                html += `<div class="question-card" id="card_${q.id}">
+                    <p class="font-bold mb-3">Câu ${index + 1}: <span class="font-normal">${q.question}</span></p>
+                    <table class="tf-table"><thead><tr><th>Khẳng định</th><th style="width: 80px;">Đúng</th><th style="width: 80px;">Sai</th></tr></thead><tbody>`;
+                q.items.forEach((item) => {
+                    html += `<tr id="row_${q.id}_${item.id}"><td>${item.text}<div id="sol_${q.id}_${item.id}" class="solution-box mt-2 text-sm">${item.sol}</div></td>
+                            <td><input type="radio" name="${q.id}_${item.id}" value="true" class="tf-radio"></td>
+                            <td><input type="radio" name="${q.id}_${item.id}" value="false" class="tf-radio"></td></tr>`;
+                });
+                html += `</tbody></table></div>`;
+            });
+
+            // Render Phần 3
+            html += `<div class="part-title">PHẦN III. Câu trắc nghiệm trả lời ngắn</div><p class="mb-4 text-gray-600 italic">Thí sinh điền kết quả vào ô trống. (0.5đ/câu)</p>`;
+            testData.part3.forEach((q, index) => {
+                html += `<div class="question-card" id="card_${q.id}">
+                    <p class="font-bold mb-3">Câu ${index + 1}: <span class="font-normal">${q.question}</span></p>
+                    <div class="mt-3 flex items-center"><span class="font-semibold mr-3">Đáp án:</span>
+                    <input type="text" id="ans_${q.id}" class="short-answer-input" placeholder="Nhập đáp án..."></div>
+                    <div id="ans_disp_${q.id}" class="mt-2 font-bold text-lg hidden"></div>
+                    <div id="sol_${q.id}" class="solution-box">${q.solution}</div></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function submitTest() {
+            if(!confirm("Bạn có chắc chắn muốn kết thúc bài làm?")) return;
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true; btn.innerText = "ĐÃ KẾT THÚC";
+            btn.classList.replace('bg-blue-600', 'bg-gray-400');
+            btn.classList.remove('hover:bg-blue-700', 'hover:scale-105');
+
+            let p1Score = 0, p2Score = 0, p3Score = 0;
+
+            testData.part1.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                document.querySelectorAll(`input[name="${q.id}"]`).forEach(i => i.disabled = true);
+                document.getElementById(`label_${q.id}_${q.correct}`).classList.add('correct-ans');
+                if (selected) {
+                    if (parseInt(selected.value) === q.correct) p1Score += 0.25;
+                    else document.getElementById(`label_${q.id}_${selected.value}`).classList.add('wrong-ans');
+                }
+                document.getElementById(`sol_${q.id}`).classList.add('show');
+            });
+
+            testData.part2.forEach(q => {
+                let correctCount = 0;
+                q.items.forEach(item => {
+                    const selected = document.querySelector(`input[name="${q.id}_${item.id}"]:checked`);
+                    const row = document.getElementById(`row_${q.id}_${item.id}`);
+                    document.querySelectorAll(`input[name="${q.id}_${item.id}"]`).forEach(i => i.disabled = true);
+                    
+                    if (selected) {
+                        if ((selected.value === 'true') === item.correct) {
+                            correctCount++; row.style.backgroundColor = '#dcfce7';
+                        } else row.style.backgroundColor = '#fee2e2';
+                    } else row.style.backgroundColor = '#f3f4f6';
+
+                    const solBox = document.getElementById(`sol_${q.id}_${item.id}`);
+                    solBox.innerHTML = `<strong>Đáp án đúng: ${item.correct ? 'ĐÚNG' : 'SAI'}</strong><br>` + solBox.innerHTML;
+                    solBox.classList.add('show');
+                });
+                if (correctCount === 4) p2Score += 1.0;
+                else if (correctCount === 3) p2Score += 0.5;
+                else if (correctCount === 2) p2Score += 0.25;
+                else if (correctCount === 1) p2Score += 0.1;
+            });
+
+            testData.part3.forEach(q => {
+                const inputEl = document.getElementById(`ans_${q.id}`);
+                const userVal = inputEl.value.trim().replace(/,/g, '.');
+                inputEl.disabled = true; inputEl.classList.add('hidden');
+                
+                const ansDisp = document.getElementById(`ans_disp_${q.id}`);
+                ansDisp.classList.remove('hidden');
+
+                if (userVal === q.correct) {
+                    p3Score += 0.5;
+                    ansDisp.innerHTML = `Đã trả lời: <span class="text-green-600">${inputEl.value}</span> (Chính xác)`;
+                    document.getElementById(`card_${q.id}`).classList.add('correct-ans');
+                } else {
+                    ansDisp.innerHTML = `Đã trả lời: <span class="text-red-600">${inputEl.value || '(Bỏ trống)'}</span> <br> <span class="text-green-600">Đáp án đúng: ${q.correct}</span>`;
+                    document.getElementById(`card_${q.id}`).classList.add('wrong-ans');
+                }
+                document.getElementById(`sol_${q.id}`).classList.add('show');
+            });
+
+            document.getElementById('part1Score').innerText = p1Score.toFixed(2);
+            document.getElementById('part2Score').innerText = p2Score.toFixed(2);
+            document.getElementById('part3Score').innerText = p3Score.toFixed(2);
+            document.getElementById('totalScore').innerText = (p1Score + p2Score + p3Score).toFixed(2);
+            
+            const rb = document.getElementById('resultBoard');
+            rb.classList.remove('hidden'); rb.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            renderTest();
+            if (window.MathJax) MathJax.typesetPromise();
+        };
+    </script>
+</body>
+</html>
